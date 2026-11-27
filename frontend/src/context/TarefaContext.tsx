@@ -1,6 +1,8 @@
 "use client";
 
+import { CreateTarefaDTO } from "@/services/dto/tarefa.dto";
 import { tarefaService } from "@/services/tarefaService";
+import { Tarefa } from "@/types";
 import {
   createContext,
   ReactNode,
@@ -9,17 +11,9 @@ import {
   useState,
 } from "react";
 
-interface Tarefa {
-  id: string;
-  titulo: string;
-  descricao?: string;
-  concluido: boolean;
-  createdAt: string;
-}
-
 interface TarefaContextData {
   tarefas: Tarefa[];
-  addTarefa: (title: string) => Promise<void>;
+  addTarefa: (createTarefaDTO: CreateTarefaDTO) => Promise<void>;
   loading: boolean;
   updateCheck: (id: string) => Promise<void>;
   deletarTarefa: (id: string) => Promise<void>;
@@ -45,9 +39,11 @@ export const TarefaProvider = ({ children }: { children: ReactNode }) => {
     loadTarefas();
   }, []);
 
-  const addTarefa = async (titulo: string) => {
+  const addTarefa = async (createTarefaDTO: CreateTarefaDTO) => {
     try {
-      const novaTarefa = await tarefaService.criar(titulo);
+      if (createTarefaDTO.descricao == undefined)
+        createTarefaDTO.descricao = "";
+      const novaTarefa = await tarefaService.criar(createTarefaDTO);
       setTarefas((prev) => [...prev, novaTarefa]);
     } catch (error) {
       console.error("Erro ao criar tarefa: ", error);
@@ -75,7 +71,9 @@ export const TarefaProvider = ({ children }: { children: ReactNode }) => {
 
       setTarefas((tarefasAtuais) =>
         tarefasAtuais.map((tarefa) =>
-          tarefa.id === id ? { ...tarefa, titulo: texto } : tarefa,
+          tarefa.id === id
+            ? { ...tarefa, titulo: texto, descricao: descricao }
+            : tarefa,
         ),
       );
       return response;

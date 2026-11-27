@@ -1,5 +1,6 @@
 import api from "./api";
 import { Tarefa } from "../types";
+import { CreateTarefaDTO } from "./dto/tarefa.dto";
 
 export const tarefaService = {
   listar: async (): Promise<Tarefa[]> => {
@@ -7,8 +8,8 @@ export const tarefaService = {
     return response.data;
   },
 
-  criar: async (titulo: string) => {
-    const response = await api.post("/tarefas/criar", { titulo });
+  criar: async (createTarefaDTO: CreateTarefaDTO) => {
+    const response = await api.post("/tarefas/criar", createTarefaDTO);
     return response.data;
   },
 

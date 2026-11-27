@@ -7,14 +7,14 @@ export const listAllTarefas = async () => {
 
 export const create = async (dados: CreateTarefaDTO) => {
   if (dados.titulo === "" || dados.titulo === undefined) {
-    throw new Error("Erro ao salvar tarefa, título está vazio.");
+    throw new Error("Erro ao salvar tarefa, a tarefam precisa de título.");
   }
   return await prisma.tarefa.create({
     data: {
       titulo: dados.titulo,
       concluido: false,
       createdAt: new Date(),
-      descricao: "",
+      descricao: dados?.descricao,
     },
   });
 };

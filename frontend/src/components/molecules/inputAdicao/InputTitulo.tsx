@@ -5,7 +5,7 @@ import theme from "@/utils/theme";
 
 const InputAdicao = ({ value, onChange, onClick }: any) => {
   return (
-    <div className="flex d-flex justify-center  flex-col items-center gap-5 m-5">
+    <div className="flex d-flex justify-center flex-col items-center gap-5">
       <Label
         text={"Vamos planejar o novo dia?"}
         textSize={theme.font.size.xLarge}
@@ -13,7 +13,7 @@ const InputAdicao = ({ value, onChange, onClick }: any) => {
       <div className="flex gap-4">
         <Input
           placeholder={"Qual sua nova tarefa?"}
-          borderColor={theme.border.color.white}
+          borderColor={theme.border.color.black}
           borderRadios={theme.border.radios.xLarge}
           width={theme.border.width.large}
           value={value}
