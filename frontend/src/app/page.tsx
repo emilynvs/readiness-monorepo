@@ -1,9 +1,9 @@
-import Listagem from "@/components/pages/listagem";
+import Principal from "@/components/pages/principal";
 
 export default function Home() {
   return (
     <main>
-      <Listagem />
+      <Principal />
     </main>
   );
 }
