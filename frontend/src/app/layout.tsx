@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { TarefaProvider } from "@/context/TarefaContext";
-import Header from "@/components/templates/commomUi/header/Header";
+import SideBar from "@/components/templates/commomUi/sideBar/SideBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,12 +27,14 @@ export default function RootLayout({
   return (
     <html
       lang="pt"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body className="min-h-screen flex flex-col">
+      <body className="m-0 p-0">
         <TarefaProvider>
-          <Header />
-          {children}
+          <div className="flex min-h-screen">
+            <SideBar />
+            <main className="flex-1">{children}</main>
+          </div>
         </TarefaProvider>
       </body>
     </html>
