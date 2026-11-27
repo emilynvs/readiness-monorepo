@@ -6,13 +6,6 @@ import Label from "../atoms/label/Label";
 import theme from "@/utils/theme";
 
 export default function Pomodoro() {
-  const router = useRouter();
-
-  const pararEVoltar = () => {
-    setAtivo(false);
-    router.push("/");
-  };
-
   const [segundos, setSegundos] = useState(0);
   const [ativo, setAtivo] = useState(false);
 
@@ -39,10 +32,12 @@ export default function Pomodoro() {
   };
 
   return (
-    <div className="flex flex-col justify-center items-center gap-9 border-4 border-green-500 h-screen">
+    <div className="flex flex-col justify-center items-center gap-9 h-screen">
       <Label text={"Intensivo"} textSize={theme.font.size.xLarge} />
-      <div className="text-5xl border-2 p-5 rounded-xlg">{formatarTempo()}</div>
-      <div className="flex gap-5">
+      <div className="text-5xl border-2 p-5 rounded-xlg text-white">
+        {formatarTempo()}
+      </div>
+      <div className="flex gap-5 text-white">
         <button onClick={() => setAtivo(!ativo)}>
           {ativo ? "Pausar" : "Iniciar"}
         </button>
